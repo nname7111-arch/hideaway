@@ -101,8 +101,11 @@ jobs:
           --dart-define=GOOGLE_WEB_CLIENT_ID=${{ secrets.GOOGLE_WEB_CLIENT_ID }}
           --dart-define=CLOUDINARY_CLOUD_NAME=${{ secrets.CLOUDINARY_CLOUD_NAME }}
           --dart-define=CLOUDINARY_UPLOAD_PRESET=${{ secrets.CLOUDINARY_UPLOAD_PRESET }}
+          --dart-define=TURN_URL=${{ secrets.TURN_URL }}
+          --dart-define=TURN_USER=${{ secrets.TURN_USER }}
+          --dart-define=TURN_PASS=${{ secrets.TURN_PASS }}
 
       - uses: actions/upload-artifact@v4
         with:
-          name: hideaway-1.1.2a-apk
+          name: hideaway-1.1.3a-apk
           path: app/build/app/outputs/flutter-apk/app-release.apk
