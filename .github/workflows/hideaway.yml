@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: 'keystore = tao khoa ky (lam 1 lan) | build = tao APK'
+        description: 'build = tao APK | keystore = tao khoa ky (lam 1 lan)'
         type: choice
         options:
           - build
@@ -104,5 +104,5 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: hideaway-1.1.1a-apk
+          name: hideaway-1.1.2a-apk
           path: app/build/app/outputs/flutter-apk/app-release.apk
