@@ -1,0 +1,108 @@
+name: Hideaway
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'keystore = tao khoa ky (lam 1 lan) | build = tao APK'
+        type: choice
+        options:
+          - build
+          - keystore
+        default: build
+
+jobs:
+  keystore:
+    if: ${{ inputs.action == 'keystore' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Create keystore
+        run: |
+          PASS=$(openssl rand -hex 12)
+          keytool -genkeypair -v -keystore release.jks -alias hideaway \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass "$PASS" -keypass "$PASS" \
+            -dname "CN=Hideaway, O=Hideaway, C=VN"
+          {
+            echo "KS_ALIAS=hideaway"
+            echo "KS_PASS=$PASS"
+            echo
+            keytool -list -v -keystore release.jks -alias hideaway -storepass "$PASS" | grep -E "SHA1|SHA256"
+            echo
+            echo "KS_BASE64 (mot dong):"
+            base64 -w0 release.jks
+            echo
+          } > keystore-info.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hideaway-keystore-info
+          path: keystore-info.txt
+          retention-days: 1
+
+  build:
+    if: ${{ inputs.action == 'build' }}
+    runs-on: ubuntu-latest
+    env:
+      KS_FILE: ${{ github.workspace }}/release.jks
+      KS_PASS: ${{ secrets.KS_PASS }}
+      KS_ALIAS: ${{ secrets.KS_ALIAS }}
+      KS_BASE64: ${{ secrets.KS_BASE64 }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unzip source
+        run: |
+          test -f hideaway.zip || { echo "Khong thay hideaway.zip o thu muc goc repo"; exit 1; }
+          unzip -q hideaway.zip -d app
+          test -f app/pubspec.yaml || { echo "Zip sai cau truc: khong thay pubspec.yaml"; exit 1; }
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Restore keystore
+        run: |
+          if [ -z "$KS_BASE64" ]; then
+            echo "Thieu secret KS_BASE64. Hay chay action=keystore truoc."; exit 1
+          fi
+          echo "$KS_BASE64" | base64 -d > "$KS_FILE"
+
+      - name: Generate Android scaffold
+        working-directory: app
+        run: |
+          flutter create --org com.hideaway --project-name hideaway --platforms android "$RUNNER_TEMP/scaffold"
+          rm -rf android
+          cp -r "$RUNNER_TEMP/scaffold/android" android
+          python3 tools/patch_android.py
+
+      - name: Get packages
+        working-directory: app
+        run: flutter pub get
+
+      - name: Build release APK
+        working-directory: app
+        run: >
+          flutter build apk --release
+          --dart-define=FB_API_KEY=${{ secrets.FB_API_KEY }}
+          --dart-define=FB_APP_ID=${{ secrets.FB_APP_ID }}
+          --dart-define=FB_SENDER_ID=${{ secrets.FB_SENDER_ID }}
+          --dart-define=FB_PROJECT_ID=${{ secrets.FB_PROJECT_ID }}
+          --dart-define=FB_STORAGE_BUCKET=${{ secrets.FB_STORAGE_BUCKET }}
+          --dart-define=GOOGLE_WEB_CLIENT_ID=${{ secrets.GOOGLE_WEB_CLIENT_ID }}
+          --dart-define=CLOUDINARY_CLOUD_NAME=${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          --dart-define=CLOUDINARY_UPLOAD_PRESET=${{ secrets.CLOUDINARY_UPLOAD_PRESET }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hideaway-1.1.1a-apk
+          path: app/build/app/outputs/flutter-apk/app-release.apk
