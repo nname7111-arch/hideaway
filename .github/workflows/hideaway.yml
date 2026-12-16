@@ -109,5 +109,5 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: hideaway-1.1.4a-apk
+          name: hideaway-1.1.4b-apk
           path: app/build/app/outputs/flutter-apk/app-release.apk
