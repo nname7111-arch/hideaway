@@ -107,7 +107,15 @@ jobs:
           --dart-define=ONESIGNAL_APP_ID=${{ secrets.ONESIGNAL_APP_ID }}
           --dart-define=PUSH_URL=${{ secrets.PUSH_URL }}
 
+      - name: Dat ten APK theo phien ban
+        id: ver
+        run: |
+          VER=$(grep -oP "kAppVersion = '\K[^']+" app/lib/config.dart)
+          mkdir -p out
+          cp app/build/app/outputs/flutter-apk/app-release.apk "out/hideaway-$VER.apk"
+          echo "v=$VER" >> "$GITHUB_OUTPUT"
+
       - uses: actions/upload-artifact@v4
         with:
-          name: hideaway-1.1.4c-apk
-          path: app/build/app/outputs/flutter-apk/app-release.apk
+          name: hideaway-${{ steps.ver.outputs.v }}-apk
+          path: out/hideaway-${{ steps.ver.outputs.v }}.apk
