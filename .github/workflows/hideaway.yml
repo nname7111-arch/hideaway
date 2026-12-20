@@ -104,6 +104,7 @@ jobs:
           --dart-define=CLOUDINARY_UPLOAD_PRESET=${{ secrets.CLOUDINARY_UPLOAD_PRESET }}
           --dart-define=ONESIGNAL_APP_ID=${{ secrets.ONESIGNAL_APP_ID }}
           --dart-define=PUSH_URL=${{ secrets.PUSH_URL }}
+          --dart-define=UPDATE_REPO=${{ secrets.RELEASE_REPO }}
 
       - name: Dat ten APK theo phien ban
         id: ver
@@ -112,6 +113,23 @@ jobs:
           mkdir -p out
           cp app/build/app/outputs/flutter-apk/app-release.apk "out/hideaway-$VER.apk"
           echo "v=$VER" >> "$GITHUB_OUTPUT"
+
+      - name: Dang ban cap nhat len repo cong khai
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+          REL_REPO: ${{ secrets.RELEASE_REPO }}
+        run: |
+          if [ -z "$GH_TOKEN" ] || [ -z "$REL_REPO" ]; then
+            echo "Chua cau hinh RELEASE_TOKEN/RELEASE_REPO, bo qua."
+            exit 0
+          fi
+          VER="${{ steps.ver.outputs.v }}"
+          F="out/hideaway-$VER.apk"
+          if gh release view "v$VER" --repo "$REL_REPO" >/dev/null 2>&1; then
+            gh release upload "v$VER" "$F" --repo "$REL_REPO" --clobber
+          else
+            gh release create "v$VER" "$F" --repo "$REL_REPO" --title "Hideaway $VER" --notes "Phien ban $VER"
+          fi
 
       - uses: actions/upload-artifact@v4
         with:
