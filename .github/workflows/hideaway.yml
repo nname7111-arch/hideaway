@@ -115,6 +115,7 @@ jobs:
           echo "v=$VER" >> "$GITHUB_OUTPUT"
 
       - name: Dang ban cap nhat len repo cong khai
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
           REL_REPO: ${{ secrets.RELEASE_REPO }}
