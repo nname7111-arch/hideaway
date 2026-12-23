@@ -9,7 +9,7 @@ const Map<String, List<String>> kSettingTexts = {
   // Bảo mật
   'lockNow': ['Khóa ngay', ''],
   'autoLock': ['Tự khóa sau 5 phút', ''],
-  'blockShots': ['Chặn chụp và quay màn hình', ''],
+  'blockShots': ['Chặn chụp màn hình', ''],
   'excludeRecents': ['Ẩn khỏi ứng dụng gần đây', ''],
   'wipe': ['Xóa tin nhắn khi thoát app', ''],
   'usePin': ['Dùng mã PIN', ''],
