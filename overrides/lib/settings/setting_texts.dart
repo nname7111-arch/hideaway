@@ -11,13 +11,13 @@ const Map<String, List<String>> kSettingTexts = {
   'autoLock': ['Tự khóa sau 5 phút', ''],
   'blockShots': ['Chặn chụp và quay màn hình', ''],
   'excludeRecents': ['Ẩn khỏi ứng dụng gần đây', ''],
-  'wipe': ['Xóa tin nhắn khi thoát', ''],
+  'wipe': ['Xóa tin nhắn khi thoát app', ''],
   'usePin': ['Dùng mã PIN', ''],
   'changePin': ['Đổi mã PIN', ''],
   'decoy': ['PIN giả', ''],
   'identity': ['Tên và biểu tượng app', ''],
-  'hiddenChats': ['Đoạn chat đã ẩn', ''],
   'resetAlias': ['Khôi phục tên và avatar', ''],
+  'hiddenChats': ['Đoạn chat đã ẩn', ''],
   'blocked': ['Người đã chặn', ''],
   // Quản trị
   'adminHide': ['Ẩn tôi với Mọi người', ''],
@@ -29,7 +29,7 @@ const Map<String, List<String>> kSettingTexts = {
   'onlySent': ['Chỉ hiện "Đã gửi"', ''],
   // Thông báo
   'notifMsg': ['Thông báo tin nhắn', ''],
-  'notifDetail': ['Hiện chi tiết tin nhắn', '"'],
+  'notifDetail': ['Hiện chi tiết tin nhắn', ''],
   'sound': ['Dùng chuông mặc định', ''],
   // Tài khoản
   'update': ['Kiểm tra cập nhật', ''],
