@@ -16,7 +16,6 @@ const Map<String, List<String>> kSettingTexts = {
   'changePin': ['Đổi mã PIN', ''],
   'decoy': ['PIN giả', ''],
   'identity': ['Tên và biểu tượng app', ''],
-  'resetAlias': ['Khôi phục tên và avatar', ''],
   'hiddenChats': ['Đoạn chat đã ẩn', ''],
   'blocked': ['Người đã chặn', ''],
   // Quản trị
