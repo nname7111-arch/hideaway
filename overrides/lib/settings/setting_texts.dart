@@ -7,7 +7,7 @@
 // - Nếu trong chữ có dấu nháy đơn ' thì viết thành \'
 const Map<String, List<String>> kSettingTexts = {
   // Bảo mật
-  'lockNow': ['Khóa ngay', 'Khóa app và hỏi lại mã PIN'],
+  'lockNow': ['Khóa ngay', ''],
   'autoLock': ['Tự khóa sau 5 phút', 'Tự khóa khi để yên 5 phút'],
   'blockShots': ['Chặn chụp màn hình', 'Không cho chụp hoặc quay màn hình'],
   'excludeRecents': ['Ẩn khỏi ứng dụng gần đây', 'Muốn mở lại phải bấm biểu tượng app'],
