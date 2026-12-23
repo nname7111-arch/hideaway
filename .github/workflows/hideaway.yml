@@ -61,6 +61,17 @@ jobs:
           unzip -q hideaway.zip -d app
           test -f app/pubspec.yaml || { echo "Zip sai cau truc: khong thay pubspec.yaml"; exit 1; }
 
+      - name: Ap dung file sua rieng (thu muc overrides)
+        run: |
+          if [ -d overrides ]; then
+            echo "Co thu muc overrides, chep de len ma nguon:"
+            (cd overrides && find . -type f ! -name 'README*' | sed 's|^\./||')
+            cp -r overrides/. app/
+            rm -f app/README.txt app/README.md
+          else
+            echo "Khong co thu muc overrides, dung nguyen zip."
+          fi
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
