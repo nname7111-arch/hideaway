@@ -29,6 +29,7 @@ const Map<String, List<String>> kSettingTexts = {
   'notifMsg': ['Thông báo tin nhắn', ''],
   'notifDetail': ['Hiện chi tiết tin nhắn', ''],
   'sound': ['Dùng chuông mặc định', ''],
+  'fsCall': ['Cuộc gọi toàn màn hình', ''],
   // Tài khoản
   'update': ['Kiểm tra cập nhật', ''],
   'signOut': ['Đăng xuất', ''],
